@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }} - Details</title>
+</head>
+<body>
+    <a href="{% url 'product_list' %}">← Back to Product List</a>
+    <h1>{{ product.name }}</h1>
+    <hr>
+    <p><strong>Description:</strong> {{ product.description|default:"No description provided." }}</p>
+    <p><strong>Price:</strong> ${{ product.price }}</p>
+    <p><strong>Current Stock:</strong> {{ product.current_stock }}</p>
+    <hr>
+    <a href="{% url 'product_update' product.pk %}">Edit Product</a>
+    <a href="{% url 'product_delete' product.pk %}">Delete Product</a>
+</body>
+</html>

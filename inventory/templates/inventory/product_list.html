@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product List</title>
+</head>
+<body>
+    <h1>Product Inventory</h1>
+    <a href="{% url 'product_create' %}">Add New Product</a> | 
+    <a href="{% url 'stock_in' %}">Stock In</a> |
+    <a href="{% url 'stock_out' %}">Stock Out</a>
+    <hr>
+    
+    <h2>Products</h2>
+    {% if object_list %}
+    <ul>
+        {% for product in object_list %}
+        <li>
+            <strong><a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a></strong> 
+            - Price: ${{ product.price }} | Stock: {{ product.current_stock }}
+            (<a href="{% url 'product_update' product.pk %}">Edit</a> | 
+            <a href="{% url 'product_delete' product.pk %}">Delete</a>)
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No products are available.</p>
+    {% endif %}
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% comment %} <!DOCTYPE html>
+<html>
+<head>
+    <title>Product List</title>
+</head>
+<body>
+    <h1>Product Inventory</h1>
+    <a href="{% url 'product_create' %}">Add New Product</a> |
+    <a href="{% url 'stock_in' %}">Stock In</a> |
+    <a href="{% url 'stock_out' %}">Stock Out</a>
+
+    <ul>
+        {% for product in object_list %}
+            <li>
+                <a href="{% url 'product_detail' product.pk %}">{{ product.name }}</a> - Stock: {{ product.current_stock }}
+                <a href="{% url 'product_update' product.pk %}">Edit</a>
+                <a href="{% url 'product_delete' product.pk %}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html> {% endcomment %}

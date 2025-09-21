@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Delete</title>
+</head>
+<body>
+    <a href="{% url 'product_detail' object.pk %}">← Cancel</a>
+    <h1>Confirm Deletion</h1>
+    <hr>
+    <p>Are you sure you want to delete the product: <strong>"{{ object.name }}"</strong>?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Yes, I'm sure</button>
+    </form>
+</body>
+</html>
